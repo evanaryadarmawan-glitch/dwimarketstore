@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — DWI Marketplace</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="boot" class="boot-screen">
+  <svg width="60" height="60" viewBox="0 0 100 100" class="gear-spin">
+    <path fill="none" stroke="#1d5fa8" stroke-width="7" d="M50 6 L56 6 L58 16 L67 19 L75 13 L80 18 L74 26 L77 35 L87 37 L87 43 L77 45 L74 54 L80 62 L75 67 L67 61 L58 64 L56 74 L44 74 L42 64 L33 61 L25 67 L20 62 L26 54 L23 45 L13 43 L13 37 L23 35 L26 26 L20 18 L25 13 L33 19 L42 16 Z"/>
+  </svg>
+  <span>Memuat panel admin...</span>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div id="login-screen" class="admin-login-wrap hidden">
+  <form class="admin-login-card reveal-up" id="login-form">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <h2>Masuk Admin Panel</h2>
+    <p class="muted">Kelola produk, kategori, dan pengaturan toko — data tersinkron otomatis lewat Firebase ke semua perangkat.</p>
+    <input type="email" id="login-email" placeholder="Email admin" autocomplete="username" required>
+    <input type="password" id="login-password" placeholder="Kata sandi" autocomplete="current-password" required>
+    <div id="login-error" class="form-error hidden"></div>
+    <button class="btn-primary btn-block" type="submit" id="login-btn">Masuk</button>
+    <span class="hint">Akun admin dibuat lewat Firebase Console → Authentication → Users. Halaman ini tidak ditautkan dari situs publik — simpan URL-nya secara pribadi.</span>
+  </form>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dashboard" class="admin-shell hidden">
+  <aside class="admin-side">
+    <div class="brand-btn" style="cursor:default;margin-bottom:18px;">
+      <svg viewBox="0 0 100 100" width="32" height="32">
+        <path fill="none" stroke="#2f6fb0" stroke-width="7" d="M50 6 L56 6 L58 16 L67 19 L75 13 L80 18 L74 26 L77 35 L87 37 L87 43 L77 45 L74 54 L80 62 L75 67 L67 61 L58 64 L56 74 L44 74 L42 64 L33 61 L25 67 L20 62 L26 54 L23 45 L13 43 L13 37 L23 35 L26 26 L20 18 L25 13 L33 19 L42 16 Z"/>
+        <circle cx="50" cy="40" r="16" fill="#f2f6fb" stroke="#2f6fb0" stroke-width="3"/>
+      </svg>
+      <div class="brand-text"><span class="brand-name">DWI</span><span class="brand-tag">Admin Panel</span></div>
+    </div>
+    <button class="admin-nav-btn admin-nav-active" data-tab="products">${""}
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+      Produk
+    </button>
+    <button class="admin-nav-btn" data-tab="categories">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41 13.41 20.59a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+      Kategori
+    </button>
+    <button class="admin-nav-btn" data-tab="settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Pengaturan
+    </button>
+    <button class="admin-nav-btn" data-tab="sync">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Akses &amp; Sinkron
+    </button>
+    <div class="admin-side-footer">
+      <a class="admin-nav-btn" href="index.html" target="_blank" rel="noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Lihat Toko
+      </a>
+      <button class="admin-nav-btn admin-logout" id="logout-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Keluar
+      </button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <h2 id="tab-title">Kelola Produk</h2>
+      <span id="save-indicator" class="hint"></span>
+    </div>
+    <div id="tab-products"></div>
+    <div id="tab-categories" class="hidden"></div>
+    <div id="tab-settings" class="hidden"></div>
+    <div id="tab-sync" class="hidden"></div>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import {
+  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+import {
+  getFirestore, collection, doc, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.remove("hidden");
+  setTimeout(() => t.classList.add("hidden"), 2500);
+}
+
+let products = [];
+let categories = [];
+let settings = {
+  siteName: "DWI", siteTagline: "Tailor & Mechanics",
+  serviceNumber: "+62 812-3456-7890", serviceHours: "Senin–Sabtu, 08.00–17.00 WIB",
+  address: "Jl. Industri Raya No. 88, Semarang, Jawa Tengah", email: "cs@dwi-marketplace.id",
+};
+
+/* ------------------------------- auth flow -------------------------------- */
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById("login-btn");
+  const errBox = document.getElementById("login-error");
+  errBox.classList.add("hidden");
+  btn.disabled = true; btn.textContent = "Memproses...";
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("login-email").value.trim(),
+      document.getElementById("login-password").value
+    );
+  } catch (err) {
+    errBox.textContent = "Gagal masuk: email atau kata sandi salah, atau akun belum dibuat di Firebase Authentication.";
+    errBox.classList.remove("hidden");
+  }
+  btn.disabled = false; btn.textContent = "Masuk";
+});
+
+document.getElementById("logout-btn").addEventListener("click", () => signOut(auth));
+
+let unsubs = [];
+onAuthStateChanged(auth, (user) => {
+  document.getElementById("boot").classList.add("hidden");
+  unsubs.forEach(u => u());
+  unsubs = [];
+  if (user) {
+    document.getElementById("login-screen").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    subscribeData();
+  } else {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("login-screen").classList.remove("hidden");
+  }
+});
+
+function subscribeData() {
+  unsubs.push(onSnapshot(collection(db, "products"), (snap) => {
+    products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderProducts();
+  }));
+  unsubs.push(onSnapshot(collection(db, "categories"), (snap) => {
+    categories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderCategories();
+    renderProducts();
+  }));
+  unsubs.push(onSnapshot(doc(db, "settings", "site"), (d) => {
+    if (d.exists()) settings = { ...settings, ...d.data() };
+    renderSettings();
+  }));
+}
+
+/* ------------------------------- tabs -------------------------------- */
+const tabTitles = { products: "Kelola Produk", categories: "Kelola Kategori", settings: "Pengaturan Toko", sync: "Akses & Sinkronisasi" };
+document.querySelectorAll(".admin-nav-btn[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".admin-nav-btn[data-tab]").forEach(b => b.classList.remove("admin-nav-active"));
+    btn.classList.add("admin-nav-active");
+    document.getElementById("tab-title").textContent = tabTitles[btn.dataset.tab];
+    ["products", "categories", "settings", "sync"].forEach(t => {
+      document.getElementById("tab-" + t).classList.toggle("hidden", t !== btn.dataset.tab);
+    });
+    if (btn.dataset.tab === "sync") renderSync();
+  });
+});
+
+/* ------------------------------- PRODUCTS ------------------------------- */
+let editingProduct = null;
+let pendingImages = [];
+
+function renderProducts() {
+  const box = document.getElementById("tab-products");
+  box.innerHTML = `
+    <div class="admin-toolbar">
+      <div class="filter-search admin-search">${searchIcon()}<input id="p-search" placeholder="Cari produk..."></div>
+      <button class="btn-primary" id="p-add">${plusIcon()} Tambah Produk</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Foto</th><th>Nama</th><th>Kategori</th><th>Merk</th><th>Harga</th><th>Stok</th><th></th></tr></thead>
+        <tbody id="p-tbody"></tbody>
+      </table>
+    </div>`;
+  document.getElementById("p-add").addEventListener("click", () => openProductModal(null));
+  document.getElementById("p-search").addEventListener("input", (e) => fillProductRows(e.target.value));
+  fillProductRows("");
+}
+
+function fillProductRows(q) {
+  const list = products.filter(p => p.name.toLowerCase().includes(q.toLowerCase()));
+  const tbody = document.getElementById("p-tbody");
+  tbody.innerHTML = list.length ? list.map(p => `
+    <tr>
+      <td><div class="table-thumb">${p.images?.[0] ? `<img src="${p.images[0]}">` : imgIcon()}</div></td>
+      <td>${esc(p.name)}</td>
+      <td>${esc(categories.find(c => c.id === p.category)?.name || "-")}</td>
+      <td>${esc(p.brand || "")}</td>
+      <td>${rupiah(p.price)}</td>
+      <td>${p.stock ?? 0}</td>
+      <td class="table-actions">
+        <button data-edit="${p.id}">${pencilIcon()}</button>
+        <button data-del="${p.id}" class="danger">${trashIcon()}</button>
+      </td>
+    </tr>`).join("") : `<tr><td colspan="7" class="empty-cell">Belum ada produk.</td></tr>`;
+  tbody.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => openProductModal(b.dataset.edit)));
+  tbody.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => deleteProduct(b.dataset.del)));
+}
+
+function openProductModal(id) {
+  editingProduct = id ? products.find(p => p.id === id) : { name: "", price: 0, category: "", brand: "", stock: 0, rating: 4.5, desc: "", images: [] };
+  pendingImages = [...(editingProduct.images || [])];
+  const backdrop = document.createElement("div");
+  backdrop.className = "modal-backdrop";
+  backdrop.innerHTML = `
+    <div class="modal-card">
+      <div class="modal-head"><h3>${id ? "Edit Produk" : "Tambah Produk"}</h3><button id="m-close">${closeIcon()}</button></div>
+      <div class="modal-body">
+        <div class="form-row"><label>Nama Produk</label><input id="m-name" value="${esc(editingProduct.name)}"></div>
+        <div class="form-row-2">
+          <div class="form-row"><label>Harga (Rp)</label><input type="number" id="m-price" value="${editingProduct.price || 0}"></div>
+          <div class="form-row"><label>Stok</label><input type="number" id="m-stock" value="${editingProduct.stock || 0}"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row"><label>Kategori</label>
+            <select id="m-cat"><option value="">Pilih kategori</option>${categories.map(c => `<option value="${c.id}" ${editingProduct.category === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+          </div>
+          <div class="form-row"><label>Merk</label><input id="m-brand" value="${esc(editingProduct.brand || "")}"></div>
+        </div>
+        <div class="form-row"><label>Deskripsi</label><textarea id="m-desc" rows="3">${esc(editingProduct.desc || "")}</textarea></div>
+        <div class="form-row">
+          <label>Foto Produk (maks. 4, disimpan langsung di database)</label>
+          <div class="image-uploader" id="m-images"></div>
+        </div>
+      </div>
+      <div class="modal-foot"><button class="btn-ghost" id="m-cancel">Batal</button><button class="btn-primary" id="m-save">${checkIcon()} Simpan Produk</button></div>
+    </div>`;
+  document.body.appendChild(backdrop);
+  renderImageChips();
+
+  const close = () => backdrop.remove();
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+  backdrop.querySelector("#m-close").addEventListener("click", close);
+  backdrop.querySelector("#m-cancel").addEventListener("click", close);
+  backdrop.querySelector("#m-save").addEventListener("click", async () => {
+    const name = backdrop.querySelector("#m-name").value.trim();
+    if (!name) { showToast("Nama produk wajib diisi."); return; }
+    const payload = {
+      name,
+      price: Number(backdrop.querySelector("#m-price").value) || 0,
+      stock: Number(backdrop.querySelector("#m-stock").value) || 0,
+      category: backdrop.querySelector("#m-cat").value,
+      brand: backdrop.querySelector("#m-brand").value.trim(),
+      desc: backdrop.querySelector("#m-desc").value.trim(),
+      rating: editingProduct.rating || 4.5,
+      images: pendingImages,
+    };
+    try {
+      if (id) await updateDoc(doc(db, "products", id), payload);
+      else await addDoc(collection(db, "products"), payload);
+      showToast("Produk tersimpan & tersinkron ke semua perangkat.");
+      close();
+    } catch (err) {
+      showToast("Gagal menyimpan: " + err.message);
+    }
+  });
+
+  function renderImageChips() {
+    const holder = backdrop.querySelector("#m-images");
+    holder.innerHTML = pendingImages.map((im, i) => `
+      <div class="image-chip"><img src="${im}"><button data-rm="${i}">${xIcon()}</button></div>`).join("") +
+      `<button class="image-add" id="m-upload" type="button">${uploadIcon()}<span>Unggah</span></button>
+       <input type="file" id="m-file" accept="image/*" multiple hidden>`;
+    holder.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => {
+      pendingImages.splice(Number(b.dataset.rm), 1); renderImageChips();
+    }));
+    holder.querySelector("#m-upload").addEventListener("click", () => holder.querySelector("#m-file").click());
+    holder.querySelector("#m-file").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files).slice(0, 4 - pendingImages.length);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = () => { pendingImages.push(reader.result); renderImageChips(); };
+        reader.readAsDataURL(file);
+      });
+    });
+  }
+}
+
+async function deleteProduct(id) {
+  if (!confirm("Hapus produk ini?")) return;
+  try { await deleteDoc(doc(db, "products", id)); showToast("Produk dihapus."); }
+  catch (err) { showToast("Gagal menghapus: " + err.message); }
+}
+
+/* ------------------------------- CATEGORIES ------------------------------- */
+function renderCategories() {
+  const box = document.getElementById("tab-categories");
+  box.innerHTML = `
+    <div class="admin-toolbar">
+      <div class="filter-search admin-search">${tagIcon()}<input id="c-new" placeholder="Nama kategori baru..."></div>
+      <button class="btn-primary" id="c-add">${plusIcon()} Tambah Kategori</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Kategori</th><th>Jumlah Produk</th><th></th></tr></thead>
+        <tbody id="c-tbody"></tbody>
+      </table>
+    </div>`;
+  const add = async () => {
+    const val = document.getElementById("c-new").value.trim();
+    if (!val) return;
+    await addDoc(collection(db, "categories"), { name: val });
+    document.getElementById("c-new").value = "";
+    showToast("Kategori ditambahkan.");
+  };
+  document.getElementById("c-add").addEventListener("click", add);
+  document.getElementById("c-new").addEventListener("keydown", (e) => e.key === "Enter" && add());
+  fillCategoryRows();
+}
+
+function fillCategoryRows() {
+  const tbody = document.getElementById("c-tbody");
+  if (!tbody) return;
+  tbody.innerHTML = categories.map(c => `
+    <tr>
+      <td><span class="c-name" data-id="${c.id}">${esc(c.name)}</span></td>
+      <td>${products.filter(p => p.category === c.id).length}</td>
+      <td class="table-actions">
+        <button data-edit-cat="${c.id}">${pencilIcon()}</button>
+        <button data-del-cat="${c.id}" class="danger">${trashIcon()}</button>
+      </td>
+    </tr>`).join("") || `<tr><td colspan="3" class="empty-cell">Belum ada kategori.</td></tr>`;
+  tbody.querySelectorAll("[data-edit-cat]").forEach(b => b.addEventListener("click", () => editCategory(b.dataset.editCat)));
+  tbody.querySelectorAll("[data-del-cat]").forEach(b => b.addEventListener("click", () => deleteCategory(b.dataset.delCat)));
+}
+
+async function editCategory(id) {
+  const cat = categories.find(c => c.id === id);
+  const val = prompt("Ubah nama kategori:", cat.name);
+  if (val === null || !val.trim()) return;
+  await updateDoc(doc(db, "categories", id), { name: val.trim() });
+  showToast("Kategori diperbarui.");
+}
+async function deleteCategory(id) {
+  if (!confirm("Hapus kategori ini? Produk di dalamnya tidak akan terhapus.")) return;
+  await deleteDoc(doc(db, "categories", id));
+  showToast("Kategori dihapus.");
+}
+
+/* ------------------------------- SETTINGS ------------------------------- */
+function renderSettings() {
+  const box = document.getElementById("tab-settings");
+  box.innerHTML = `
+    <div class="settings-form">
+      <div class="form-row-2">
+        <div class="form-row"><label>Nama Toko</label><input id="s-name" value="${esc(settings.siteName)}"></div>
+        <div class="form-row"><label>Tagline</label><input id="s-tag" value="${esc(settings.siteTagline)}"></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row"><label>Nomor Layanan (WhatsApp/Telepon)</label><input id="s-phone" value="${esc(settings.serviceNumber)}"></div>
+        <div class="form-row"><label>Jam Layanan</label><input id="s-hours" value="${esc(settings.serviceHours)}"></div>
+      </div>
+      <div class="form-row"><label>Email</label><input id="s-email" value="${esc(settings.email)}"></div>
+      <div class="form-row"><label>Alamat</label><input id="s-address" value="${esc(settings.address)}"></div>
+      <button class="btn-primary" id="s-save" style="align-self:flex-start;">${checkIcon()} Simpan Pengaturan</button>
+    </div>`;
+  document.getElementById("s-save").addEventListener("click", async () => {
+    const payload = {
+      siteName: document.getElementById("s-name").value.trim(),
+      siteTagline: document.getElementById("s-tag").value.trim(),
+      serviceNumber: document.getElementById("s-phone").value.trim(),
+      serviceHours: document.getElementById("s-hours").value.trim(),
+      email: document.getElementById("s-email").value.trim(),
+      address: document.getElementById("s-address").value.trim(),
+    };
+    try { await setDoc(doc(db, "settings", "site"), payload, { merge: true }); showToast("Pengaturan tersimpan & tersinkron."); }
+    catch (err) { showToast("Gagal menyimpan: " + err.message); }
+  });
+}
+
+/* ------------------------------- SYNC INFO ------------------------------- */
+function renderSync() {
+  const box = document.getElementById("tab-sync");
+  const user = auth.currentUser;
+  box.innerHTML = `
+    <div class="sync-panel">
+      <div class="sync-card reveal-up">
+        <div class="sync-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div><h3>Masuk sebagai</h3><p class="muted">${esc(user?.email || "-")}</p></div>
+        </div>
+        <div class="sync-status"><span class="dot-live"></span> Tersambung ke Firebase — perubahan langsung tersinkron ke semua perangkat yang membuka situs ini.</div>
+      </div>
+      <div class="sync-card reveal-up" style="animation-delay:100ms">
+        <div class="sync-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div><h3>Halaman ini tersembunyi</h3><p class="muted">admin.html sengaja tidak ditautkan dari menu situs publik. Hanya orang yang tahu URL-nya dan punya akun Firebase Authentication yang bisa masuk.</p></div>
+        </div>
+        <p class="sync-note">Untuk menambah admin lain, buka Firebase Console → Authentication → Users → Add user. Untuk mencabut akses seseorang, hapus akun tersebut dari daftar Users — akses ke halaman ini langsung terputus.</p>
+      </div>
+    </div>`;
+}
+
+function tagIcon(){return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 13.41 20.59a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>`;}
+function searchIcon(){return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;}
+function plusIcon(){return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>`;}
+function pencilIcon(){return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`;}
+function trashIcon(){return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>`;}
+function imgIcon(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`;}
+function closeIcon(){return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>`;}
+function xIcon(){return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg>`;}
+function checkIcon(){return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>`;}
+function uploadIcon(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>`;}
+</script>
+</body>
+</html>

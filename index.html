@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DWI — Tailor & Mechanics</title>
+<meta name="description" content="Marketplace profesional alat jahit & perkakas mekanik.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="boot" class="boot-screen">
+  <svg width="60" height="60" viewBox="0 0 100 100" class="gear-spin">
+    <path fill="none" stroke="#1d5fa8" stroke-width="7" d="M50 6 L56 6 L58 16 L67 19 L75 13 L80 18 L74 26 L77 35 L87 37 L87 43 L77 45 L74 54 L80 62 L75 67 L67 61 L58 64 L56 74 L44 74 L42 64 L33 61 L25 67 L20 62 L26 54 L23 45 L13 43 L13 37 L23 35 L26 26 L20 18 L25 13 L33 19 L42 16 Z"/>
+  </svg>
+  <span>Memuat DWI Marketplace...</span>
+</div>
+
+<div id="app" class="hidden">
+  <header class="site-header">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <span class="topbar-item" data-icon="phone" id="tb-phone"></span>
+        <span class="topbar-item hide-sm" data-icon="pin" id="tb-address"></span>
+      </div>
+    </div>
+    <div class="header-inner">
+      <button class="brand-btn" data-nav="home">
+        <div class="brandmark" style="width:38px;height:38px;">
+          <svg viewBox="0 0 100 100" width="38" height="38" class="gear-spin">
+            <path fill="none" stroke="#2f6fb0" stroke-width="7" d="M50 6 L56 6 L58 16 L67 19 L75 13 L80 18 L74 26 L77 35 L87 37 L87 43 L77 45 L74 54 L80 62 L75 67 L67 61 L58 64 L56 74 L44 74 L42 64 L33 61 L25 67 L20 62 L26 54 L23 45 L13 43 L13 37 L23 35 L26 26 L20 18 L25 13 L33 19 L42 16 Z"/>
+            <circle cx="50" cy="40" r="16" fill="#ffffff" stroke="#2f6fb0" stroke-width="3"/>
+          </svg>
+          <svg viewBox="0 0 100 100" width="38" height="38">
+            <path d="M50 8 L50 82" stroke="#0f1f33" stroke-width="6" stroke-linecap="round"/>
+            <path d="M50 8 L44 20 L50 26 L56 20 Z" fill="#0f1f33"/>
+            <path d="M38 30 C25 40, 30 55, 50 55 C68 55, 55 68, 42 66" fill="none" stroke="#4a90d9" stroke-width="5" stroke-linecap="round" class="thread-path"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="brand-name">DWI</span>
+          <span class="brand-tag" id="brand-tag">Tailor & Mechanics</span>
+        </div>
+      </button>
+
+      <nav class="nav-desktop">
+        <button class="nav-link" data-nav="home">Beranda</button>
+        <button class="nav-link" data-nav="shop">Katalog</button>
+        <button class="nav-link" data-nav="contact">Layanan</button>
+      </nav>
+
+      <form class="header-search hide-sm" id="search-form">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" placeholder="Cari produk, kategori, merk...">
+      </form>
+
+      <div class="header-actions">
+        <button class="icon-btn nav-mobile-btn" id="menu-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile" id="nav-mobile">
+      <form class="header-search" id="search-form-mobile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input-mobile" placeholder="Cari produk...">
+      </form>
+      <button class="nav-link-mobile" data-nav="home">Beranda</button>
+      <button class="nav-link-mobile" data-nav="shop">Katalog</button>
+      <button class="nav-link-mobile" data-nav="contact">Layanan</button>
+    </div>
+  </header>
+
+  <main id="view-root"></main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-btn" style="cursor:default;">
+          <div class="brandmark" style="width:34px;height:34px;">
+            <svg viewBox="0 0 100 100" width="34" height="34">
+              <path fill="none" stroke="#2f6fb0" stroke-width="7" d="M50 6 L56 6 L58 16 L67 19 L75 13 L80 18 L74 26 L77 35 L87 37 L87 43 L77 45 L74 54 L80 62 L75 67 L67 61 L58 64 L56 74 L44 74 L42 64 L33 61 L25 67 L20 62 L26 54 L23 45 L13 43 L13 37 L23 35 L26 26 L20 18 L25 13 L33 19 L42 16 Z"/>
+              <circle cx="50" cy="40" r="16" fill="#f2f6fb" stroke="#2f6fb0" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name" id="brand-name-f">DWI</span>
+            <span class="brand-tag" id="brand-tag-f">Tailor & Mechanics</span>
+          </div>
+        </div>
+        <p class="footer-desc">Marketplace perkakas &amp; alat jahit profesional — merangkai presisi mekanik dengan ketelitian jahitan, dalam satu etalase.</p>
+      </div>
+      <div>
+        <h4>Kategori</h4>
+        <ul id="footer-categories"></ul>
+      </div>
+      <div>
+        <h4>Layanan Pelanggan</h4>
+        <ul class="footer-contact" id="footer-contact"></ul>
+      </div>
+      <div>
+        <h4>Hubungi via WhatsApp</h4>
+        <a class="wa-btn" id="footer-wa" href="#" target="_blank" rel="noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Chat Layanan
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="stitch-wrap"><span class="stitch-line stitch-on"></span></div>
+      <p id="footer-copy"></p>
+    </div>
+  </footer>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import { getFirestore, collection, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+let products = [];
+let categories = [];
+let settings = {
+  siteName: "DWI", siteTagline: "Tailor & Mechanics",
+  serviceNumber: "+62 812-3456-7890", serviceHours: "Senin–Sabtu, 08.00–17.00 WIB",
+  address: "Jl. Industri Raya No. 88, Semarang, Jawa Tengah", email: "cs@dwi-marketplace.id",
+};
+let ready = { products: false, categories: false, settings: false };
+let state = { view: "home", query: "", category: "all", productId: null };
+
+function markReady(key) {
+  ready[key] = true;
+  if (ready.products && ready.categories && ready.settings) {
+    document.getElementById("boot").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    render();
+  } else if (document.getElementById("app").classList.contains("hidden") === false) {
+    render();
+  }
+}
+
+onSnapshot(collection(db, "products"), (snap) => {
+  products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  markReady("products");
+}, (err) => { console.error("Gagal memuat produk dari Firestore:", err); markReady("products"); });
+
+onSnapshot(collection(db, "categories"), (snap) => {
+  categories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  markReady("categories");
+}, (err) => { console.error("Gagal memuat kategori dari Firestore:", err); markReady("categories"); });
+
+onSnapshot(doc(db, "settings", "site"), (d) => {
+  if (d.exists()) settings = { ...settings, ...d.data() };
+  markReady("settings");
+  applySettingsToChrome();
+}, (err) => { console.error("Gagal memuat pengaturan dari Firestore:", err); markReady("settings"); });
+
+function applySettingsToChrome() {
+  document.title = `${settings.siteName} — ${settings.siteTagline}`;
+  document.getElementById("brand-name").textContent = settings.siteName;
+  document.getElementById("brand-tag").textContent = settings.siteTagline;
+  document.getElementById("brand-name-f").textContent = settings.siteName;
+  document.getElementById("brand-tag-f").textContent = settings.siteTagline;
+  document.getElementById("tb-phone").innerHTML = iconPhone() + " " + esc(settings.serviceNumber);
+  document.getElementById("tb-address").innerHTML = iconPin() + " " + esc(settings.address);
+  document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${settings.siteName} ${settings.siteTagline}. Semua hak dilindungi.`;
+  document.getElementById("footer-wa").href = `https://wa.me/${settings.serviceNumber.replace(/[^0-9]/g, "")}`;
+  document.getElementById("footer-contact").innerHTML = `
+    <li>${iconPhone()} ${esc(settings.serviceNumber)}</li>
+    <li>${iconMail()} ${esc(settings.email)}</li>
+    <li>${iconPin()} ${esc(settings.address)}</li>
+    <li style="opacity:.7;font-size:12px;">${esc(settings.serviceHours)}</li>`;
+  document.getElementById("footer-categories").innerHTML = categories.slice(0, 5)
+    .map(c => `<li><button data-nav="shop" data-cat="${c.id}">${esc(c.name)}</button></li>`).join("");
+}
+
+function iconPhone(){return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.66 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.47a2 2 0 0 1 2.11-.45c.83.32 1.71.54 2.61.66A2 2 0 0 1 22 16.92z"/></svg>`;}
+function iconPin(){return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;}
+function iconMail(){return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>`;}
+function iconStar(){return `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>`;}
+function iconPackage(){return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>`;}
+
+/* ------------------------------- routing -------------------------------- */
+function go(view, extra = {}) {
+  state = { ...state, view, ...extra };
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.getElementById("nav-mobile").classList.remove("open");
+  render();
+}
+document.addEventListener("click", (e) => {
+  const navBtn = e.target.closest("[data-nav]");
+  if (navBtn) {
+    e.preventDefault();
+    const view = navBtn.dataset.nav;
+    const cat = navBtn.dataset.cat;
+    go(view, cat ? { category: cat } : {});
+  }
+  const prodBtn = e.target.closest("[data-open-product]");
+  if (prodBtn) { e.preventDefault(); go("product", { productId: prodBtn.dataset.openProduct }); }
+});
+document.getElementById("menu-btn").addEventListener("click", () => {
+  document.getElementById("nav-mobile").classList.toggle("open");
+});
+["search-form", "search-form-mobile"].forEach(id => {
+  document.getElementById(id).addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById(id === "search-form" ? "search-input" : "search-input-mobile");
+    state.query = input.value;
+    go("shop", { category: "all" });
+  });
+});
+
+/* ------------------------------- rendering -------------------------------- */
+function render() {
+  document.querySelectorAll(".nav-link, .nav-link-mobile").forEach(b => {
+    b.classList.toggle("nav-active", b.dataset.nav === state.view);
+  });
+  const root = document.getElementById("view-root");
+  if (state.view === "home") root.innerHTML = renderHome();
+  else if (state.view === "shop") root.innerHTML = renderShop();
+  else if (state.view === "product") root.innerHTML = renderProduct();
+  else if (state.view === "contact") root.innerHTML = renderContact();
+  bindViewEvents();
+}
+
+function productCard(p, delay = 0) {
+  const cat = categories.find(c => c.id === p.category);
+  const img = p.images && p.images[0]
+    ? `<img src="${p.images[0]}" alt="${esc(p.name)}">`
+    : `<span class="thumb-fallback">${iconPackage()}</span>`;
+  return `
+    <button class="product-card reveal-up" style="animation-delay:${delay}ms" data-open-product="${p.id}">
+      <div class="product-thumb">${img}${(p.stock ?? 0) <= 5 ? `<span class="tag-low">Stok Terbatas</span>` : ""}</div>
+      <div class="product-body">
+        <span class="product-cat">${esc(cat?.name || "Umum")}</span>
+        <h3>${esc(p.name)}</h3>
+        <div class="product-meta">
+          <span class="stars">${iconStar()} ${p.rating || 4.5}</span><span class="dot">•</span><span>${esc(p.brand || "")}</span>
+        </div>
+        <div class="product-price">${rupiah(p.price)}</div>
+      </div>
+    </button>`;
+}
+
+function renderHome() {
+  const featured = products.slice(0, 4);
+  return `
+    <section class="hero">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-inner">
+        <div class="hero-copy reveal-up">
+          <span class="eyebrow">Presisi Mekanik. Ketelitian Jahitan.</span>
+          <h1>Etalase profesional untuk <span class="accent">alat jahit</span> &amp; <span class="accent">perkakas mekanik</span>.</h1>
+          <p>${esc(settings.siteName)} ${esc(settings.siteTagline)} menghadirkan produk pilihan dengan kualitas terverifikasi — dari jarum hingga mur, dari benang hingga baut.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" data-nav="shop">Jelajahi Katalog</button>
+            <button class="btn-ghost" data-nav="contact">Hubungi Layanan</button>
+          </div>
+        </div>
+        <div class="hero-mark reveal-scale">
+          <svg viewBox="0 0 100 100" width="200" height="200" class="gear-spin">
+            <path fill="none" stroke="#2f6fb0" stroke-width="5" d="M50 6 L56 6 L58 16 L67 19 L75 13 L80 18 L74 26 L77 35 L87 37 L87 43 L77 45 L74 54 L80 62 L75 67 L67 61 L58 64 L56 74 L44 74 L42 64 L33 61 L25 67 L20 62 L26 54 L23 45 L13 43 L13 37 L23 35 L26 26 L20 18 L25 13 L33 19 L42 16 Z"/>
+            <circle cx="50" cy="40" r="16" fill="#ffffff" stroke="#2f6fb0" stroke-width="2.2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-seam"></div>
+    </section>
+
+    <section class="section">
+      <div class="stitch-wrap"><span class="stitch-line stitch-on"></span><span class="stitch-label">Kategori</span><span class="stitch-line stitch-on"></span></div>
+      <div class="cat-grid">
+        ${categories.map((c, i) => `
+          <button class="cat-card reveal-up" style="animation-delay:${i*60}ms" data-nav="shop" data-cat="${c.id}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="cat-icon"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>${esc(c.name)}</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>`).join("")}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="stitch-wrap"><span class="stitch-line stitch-on"></span><span class="stitch-label">Produk Unggulan</span><span class="stitch-line stitch-on"></span></div>
+      <div class="product-grid">${featured.map((p, i) => productCard(p, i*70)).join("") || emptyProducts()}</div>
+      <div class="center-btn"><button class="btn-primary" data-nav="shop">Lihat Semua Produk</button></div>
+    </section>
+
+    <section class="section trust-strip">
+      <div class="trust-item">${shieldIcon()} Produk Terverifikasi</div>
+      <div class="trust-item">${scissorsIcon()} Kualitas Profesional</div>
+      <div class="trust-item">${gearIconSmall()} Suku Cadang Presisi</div>
+      <div class="trust-item">${waIcon()} Layanan Responsif</div>
+    </section>`;
+}
+
+function emptyProducts() {
+  return `<div class="empty-state">${iconPackage()}<p>Belum ada produk. Tambahkan lewat halaman admin.</p></div>`;
+}
+function shieldIcon(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;}
+function scissorsIcon(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m20 4-8.5 8.5M8.5 12.5 20 20M14 6.5l6 6"/></svg>`;}
+function gearIconSmall(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>`;}
+function waIcon(){return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;}
+
+function renderShop() {
+  const brands = Array.from(new Set(products.map(p => p.brand).filter(Boolean))).sort();
+  const maxPrice = Math.max(1000000, ...products.map(p => p.price || 0));
+  return `
+    <div class="section shop-layout">
+      <aside class="filters" id="filters-box">
+        <button class="filters-toggle" id="filters-toggle">${slidersIcon()} Filter <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="chev"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="filters-body" id="filters-body">
+          <div class="filter-group">
+            <label>Cari</label>
+            <div class="filter-search">${searchIcon()}<input id="f-query" value="${esc(state.query)}" placeholder="Nama produk..."></div>
+          </div>
+          <div class="filter-group">
+            <label>Kategori</label>
+            <select id="f-cat">
+              <option value="all" ${state.category === "all" ? "selected" : ""}>Semua Kategori</option>
+              ${categories.map(c => `<option value="${c.id}" ${state.category === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Merk</label>
+            <select id="f-brand"><option value="all">Semua Merk</option>${brands.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("")}</select>
+          </div>
+          <div class="filter-group">
+            <label id="price-label">Harga Maks: ${rupiah(maxPrice)}</label>
+            <input type="range" id="f-price" min="0" max="${maxPrice}" step="5000" value="${maxPrice}">
+          </div>
+          <button class="btn-ghost btn-block" id="f-reset">Reset Filter</button>
+        </div>
+      </aside>
+      <div class="shop-main">
+        <div class="shop-toolbar">
+          <span id="result-count"></span>
+          <select id="f-sort">
+            <option value="relevan">Paling Relevan</option>
+            <option value="murah">Harga Terendah</option>
+            <option value="mahal">Harga Tertinggi</option>
+            <option value="rating">Rating Tertinggi</option>
+          </select>
+        </div>
+        <div class="product-grid" id="shop-grid"></div>
+      </div>
+    </div>`;
+}
+function slidersIcon(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>`;}
+function searchIcon(){return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;}
+
+function filterAndRenderShop() {
+  const q = (document.getElementById("f-query")?.value ?? state.query).toLowerCase();
+  const cat = document.getElementById("f-cat")?.value ?? state.category;
+  const brand = document.getElementById("f-brand")?.value ?? "all";
+  const priceMax = Number(document.getElementById("f-price")?.value ?? Infinity);
+  const sort = document.getElementById("f-sort")?.value ?? "relevan";
+
+  let list = products.filter(p => {
+    const catName = categories.find(c => c.id === p.category)?.name || "";
+    const matchQ = q ? (`${p.name} ${p.brand} ${catName}`).toLowerCase().includes(q) : true;
+    const matchCat = cat === "all" || p.category === cat;
+    const matchBrand = brand === "all" || p.brand === brand;
+    const matchPrice = (p.price || 0) <= priceMax;
+    return matchQ && matchCat && matchBrand && matchPrice;
+  });
+  if (sort === "murah") list = [...list].sort((a, b) => a.price - b.price);
+  if (sort === "mahal") list = [...list].sort((a, b) => b.price - a.price);
+  if (sort === "rating") list = [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+
+  document.getElementById("result-count").textContent = `${list.length} produk ditemukan`;
+  document.getElementById("shop-grid").innerHTML = list.length
+    ? list.map((p, i) => productCard(p, (i % 8) * 40)).join("")
+    : `<div class="empty-state" style="grid-column:1/-1">${alertIcon()}<p>Tidak ada produk yang cocok dengan filter ini.</p></div>`;
+}
+function alertIcon(){return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>`;}
+
+function renderProduct() {
+  const p = products.find(pr => pr.id === state.productId);
+  if (!p) return `<div class="section"><p>Produk tidak ditemukan.</p><button class="btn-ghost" data-nav="shop">Kembali ke Katalog</button></div>`;
+  const cat = categories.find(c => c.id === p.category);
+  const related = products.filter(pr => pr.category === p.category && pr.id !== p.id).slice(0, 4);
+  const waLink = `https://wa.me/${settings.serviceNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(`Halo, saya tertarik dengan produk "${p.name}" (${rupiah(p.price)}).`)}`;
+  const mainImg = p.images && p.images[0] ? `<img src="${p.images[0]}" alt="${esc(p.name)}">` : `<span class="thumb-fallback">${iconPackage()}</span>`;
+  return `
+    <div class="section">
+      <button class="back-link" data-nav="shop">${backIcon()} Kembali ke Katalog</button>
+      <div class="detail-grid reveal-up">
+        <div>
+          <div class="detail-thumb" id="main-thumb">${mainImg}</div>
+          ${p.images && p.images.length > 1 ? `<div class="thumb-row">${p.images.map((im, i) => `<button class="thumb-mini ${i===0?'thumb-active':''}" data-img="${i}"><img src="${im}"></button>`).join("")}</div>` : ""}
+        </div>
+        <div class="detail-info">
+          <span class="product-cat">${esc(cat?.name || "Umum")}</span>
+          <h1>${esc(p.name)}</h1>
+          <div class="product-meta">
+            <span class="stars">${iconStar()} ${p.rating || 4.5}</span><span class="dot">•</span><span>${esc(p.brand || "")}</span><span class="dot">•</span><span>Stok: ${p.stock ?? 0}</span>
+          </div>
+          <div class="detail-price">${rupiah(p.price)}</div>
+          <p class="detail-desc">${esc(p.desc || "Belum ada deskripsi untuk produk ini.")}</p>
+          <div class="detail-actions">
+            <a class="btn-primary" href="${waLink}" target="_blank" rel="noreferrer">${waIcon()} Pesan via WhatsApp</a>
+            <a class="btn-ghost" href="tel:${settings.serviceNumber.replace(/[^0-9+]/g, "")}">${iconPhone()} Telepon Layanan</a>
+          </div>
+        </div>
+      </div>
+      ${related.length ? `
+        <div class="stitch-wrap"><span class="stitch-line stitch-on"></span><span class="stitch-label">Produk Terkait</span><span class="stitch-line stitch-on"></span></div>
+        <div class="product-grid">${related.map((rp, i) => productCard(rp, i*60)).join("")}</div>` : ""}
+    </div>`;
+}
+function backIcon(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7M19 12H5"/></svg>`;}
+
+function renderContact() {
+  const waLink = `https://wa.me/${settings.serviceNumber.replace(/[^0-9]/g, "")}`;
+  return `
+    <div class="section">
+      <div class="contact-hero reveal-up"><h1>Layanan Pelanggan</h1><p>Tim kami siap membantu kebutuhan alat jahit dan perkakas mekanik Anda.</p></div>
+      <div class="contact-grid">
+        <div class="contact-card reveal-up">${iconPhone()}<h3>Nomor Layanan</h3><p>${esc(settings.serviceNumber)}</p><span class="contact-sub">${esc(settings.serviceHours)}</span></div>
+        <div class="contact-card reveal-up" style="animation-delay:80ms">${waIcon()}<h3>WhatsApp</h3><p>Chat langsung dengan tim layanan</p><a class="btn-primary" href="${waLink}" target="_blank" rel="noreferrer">Buka Chat</a></div>
+        <div class="contact-card reveal-up" style="animation-delay:160ms">${iconMail()}<h3>Email</h3><p>${esc(settings.email)}</p></div>
+        <div class="contact-card reveal-up" style="animation-delay:240ms">${iconPin()}<h3>Alamat</h3><p>${esc(settings.address)}</p></div>
+      </div>
+    </div>`;
+}
+
+function bindViewEvents() {
+  if (state.view === "shop") {
+    filterAndRenderShop();
+    document.getElementById("filters-toggle").addEventListener("click", () => {
+      document.getElementById("filters-body").classList.toggle("hidden");
+      document.getElementById("chev").style.transform =
+        document.getElementById("filters-body").classList.contains("hidden") ? "rotate(-90deg)" : "rotate(0)";
+    });
+    ["f-query", "f-cat", "f-brand", "f-price", "f-sort"].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => {
+        if (id === "f-price") document.getElementById("price-label").textContent = "Harga Maks: " + rupiah(el.value);
+        filterAndRenderShop();
+      });
+    });
+    document.getElementById("f-reset").addEventListener("click", () => {
+      state.query = ""; state.category = "all";
+      render();
+    });
+  }
+  if (state.view === "product") {
+    document.querySelectorAll(".thumb-mini").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = products.find(pr => pr.id === state.productId);
+        const idx = Number(btn.dataset.img);
+        document.getElementById("main-thumb").innerHTML = `<img src="${p.images[idx]}">`;
+        document.querySelectorAll(".thumb-mini").forEach(b => b.classList.remove("thumb-active"));
+        btn.classList.add("thumb-active");
+      });
+    });
+  }
+}
+</script>
+</body>
+</html>
