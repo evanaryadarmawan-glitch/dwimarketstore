@@ -232,8 +232,8 @@ function render() {
 
 function productCard(p, delay = 0) {
   const cat = categories.find(c => c.id === p.category);
-  const img = p.images && p.images[0]
-    ? `<img src="${p.images[0]}" alt="${esc(p.name)}">`
+  const img = p.coverImage
+    ? `<img src="${p.coverImage}" alt="${esc(p.name)}">`
     : `<span class="thumb-fallback">${iconPackage()}</span>`;
   return `
     <button class="product-card reveal-up" style="animation-delay:${delay}ms" data-open-product="${p.id}">
@@ -387,14 +387,14 @@ function renderProduct() {
   const cat = categories.find(c => c.id === p.category);
   const related = products.filter(pr => pr.category === p.category && pr.id !== p.id).slice(0, 4);
   const waLink = `https://wa.me/${settings.serviceNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(`Halo, saya tertarik dengan produk "${p.name}" (${rupiah(p.price)}).`)}`;
-  const mainImg = p.images && p.images[0] ? `<img src="${p.images[0]}" alt="${esc(p.name)}">` : `<span class="thumb-fallback">${iconPackage()}</span>`;
+  const mainImg = p.coverImage ? `<img src="${p.coverImage}" alt="${esc(p.name)}">` : `<span class="thumb-fallback">${iconPackage()}</span>`;
   return `
     <div class="section">
       <button class="back-link" data-nav="shop">${backIcon()} Kembali ke Katalog</button>
       <div class="detail-grid reveal-up">
         <div>
           <div class="detail-thumb" id="main-thumb">${mainImg}</div>
-          ${p.images && p.images.length > 1 ? `<div class="thumb-row">${p.images.map((im, i) => `<button class="thumb-mini ${i===0?'thumb-active':''}" data-img="${i}"><img src="${im}"></button>`).join("")}</div>` : ""}
+          <div class="thumb-row" id="thumb-row-wrap"></div>
         </div>
         <div class="detail-info">
           <span class="product-cat">${esc(cat?.name || "Umum")}</span>
@@ -417,6 +417,45 @@ function renderProduct() {
 }
 function backIcon(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7M19 12H5"/></svg>`;}
 
+/* Galeri foto produk: dokumen terpisah di products/{id}/images, dimuat realtime */
+let gallerySub = null;
+let galleryProductId = null;
+let productGalleryImages = [];
+
+function subscribeGallery(productId) {
+  if (galleryProductId === productId && gallerySub) return;
+  if (gallerySub) { gallerySub(); gallerySub = null; }
+  galleryProductId = productId;
+  productGalleryImages = [];
+  gallerySub = onSnapshot(collection(db, "products", productId, "images"), (snap) => {
+    productGalleryImages = snap.docs.map(d => d.data()).sort((a, b) => (a.order || 0) - (b.order || 0));
+    updateProductGalleryDOM();
+  }, () => { /* biarkan fallback ke coverImage kalau gagal memuat galeri */ });
+}
+function unsubscribeGallery() {
+  if (gallerySub) { gallerySub(); gallerySub = null; galleryProductId = null; }
+}
+function updateProductGalleryDOM() {
+  const mainThumb = document.getElementById("main-thumb");
+  const thumbRowWrap = document.getElementById("thumb-row-wrap");
+  if (!mainThumb) return;
+  const p = products.find(pr => pr.id === state.productId);
+  const imgs = productGalleryImages.length ? productGalleryImages.map(im => im.data) : (p?.coverImage ? [p.coverImage] : []);
+  mainThumb.innerHTML = imgs[0] ? `<img src="${imgs[0]}" alt="${esc(p?.name || "")}">` : `<span class="thumb-fallback">${iconPackage()}</span>`;
+  if (thumbRowWrap) {
+    thumbRowWrap.innerHTML = imgs.length > 1
+      ? imgs.map((im, i) => `<button class="thumb-mini ${i === 0 ? "thumb-active" : ""}" data-img="${i}"><img src="${im}"></button>`).join("")
+      : "";
+    thumbRowWrap.querySelectorAll(".thumb-mini").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("main-thumb").innerHTML = `<img src="${imgs[Number(btn.dataset.img)]}">`;
+        thumbRowWrap.querySelectorAll(".thumb-mini").forEach(b => b.classList.remove("thumb-active"));
+        btn.classList.add("thumb-active");
+      });
+    });
+  }
+}
+
 function renderContact() {
   const waLink = `https://wa.me/${settings.serviceNumber.replace(/[^0-9]/g, "")}`;
   return `
@@ -432,6 +471,7 @@ function renderContact() {
 }
 
 function bindViewEvents() {
+  if (state.view !== "product") unsubscribeGallery();
   if (state.view === "shop") {
     filterAndRenderShop();
     document.getElementById("filters-toggle").addEventListener("click", () => {
@@ -452,15 +492,8 @@ function bindViewEvents() {
     });
   }
   if (state.view === "product") {
-    document.querySelectorAll(".thumb-mini").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const p = products.find(pr => pr.id === state.productId);
-        const idx = Number(btn.dataset.img);
-        document.getElementById("main-thumb").innerHTML = `<img src="${p.images[idx]}">`;
-        document.querySelectorAll(".thumb-mini").forEach(b => b.classList.remove("thumb-active"));
-        btn.classList.add("thumb-active");
-      });
-    });
+    subscribeGallery(state.productId);
+    updateProductGalleryDOM();
   }
 }
 </script>
