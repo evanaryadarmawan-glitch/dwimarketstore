@@ -41,7 +41,7 @@
       </svg>
       <div class="brand-text"><span class="brand-name">DWI</span><span class="brand-tag">Admin Panel</span></div>
     </div>
-    <button class="admin-nav-btn admin-nav-active" data-tab="products">
+    <button class="admin-nav-btn admin-nav-active" data-tab="products">${""}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
       Produk
     </button>
@@ -89,13 +89,60 @@ import {
   getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 import {
-  getFirestore, collection, doc, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc
+  getFirestore, collection, doc, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, getDocs
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const MAX_IMAGES_PER_PRODUCT = 12; // ubah angka ini kalau mau lebih banyak/sedikit lagi
+const IMG_MAX_DIM = 1000;      // lebar/tinggi maksimum foto galeri (px) sebelum dikompres
+const IMG_QUALITY = 0.72;      // kualitas kompresi JPEG foto galeri (0-1)
+const COVER_MAX_DIM = 320;     // ukuran thumbnail sampul untuk daftar produk
+const COVER_QUALITY = 0.6;
+
+// Mengubah ukuran & mengompres file gambar jadi data URL JPEG kecil,
+// supaya tiap foto tetap jauh di bawah batas 1MB per dokumen Firestore
+// walau disimpan sebagai dokumen terpisah (bukan lewat Firebase Storage).
+function resizeFileToDataUrl(file, maxDim, quality) {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) { height = Math.round(height * maxDim / width); width = maxDim; }
+        else { width = Math.round(width * maxDim / height); height = maxDim; }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = height;
+      canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+      URL.revokeObjectURL(objectUrl);
+      resolve(canvas.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error("Gagal membaca gambar")); };
+    img.src = objectUrl;
+  });
+}
+function resizeDataUrl(dataUrl, maxDim, quality) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) { height = Math.round(height * maxDim / width); width = maxDim; }
+        else { width = Math.round(width * maxDim / height); height = maxDim; }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = height;
+      canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+      resolve(canvas.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = reject;
+    img.src = dataUrl;
+  });
+}
 
 const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
@@ -182,7 +229,6 @@ document.querySelectorAll(".admin-nav-btn[data-tab]").forEach(btn => {
 
 /* ------------------------------- PRODUCTS ------------------------------- */
 let editingProduct = null;
-let pendingImages = [];
 
 function renderProducts() {
   const box = document.getElementById("tab-products");
@@ -207,7 +253,7 @@ function fillProductRows(q) {
   const tbody = document.getElementById("p-tbody");
   tbody.innerHTML = list.length ? list.map(p => `
     <tr>
-      <td><div class="table-thumb">${p.images?.[0] ? `<img src="${p.images[0]}">` : imgIcon()}</div></td>
+      <td><div class="table-thumb">${p.coverImage ? `<img src="${p.coverImage}">` : imgIcon()}</div></td>
       <td>${esc(p.name)}</td>
       <td>${esc(categories.find(c => c.id === p.category)?.name || "-")}</td>
       <td>${esc(p.brand || "")}</td>
@@ -222,9 +268,18 @@ function fillProductRows(q) {
   tbody.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => deleteProduct(b.dataset.del)));
 }
 
-function openProductModal(id) {
-  editingProduct = id ? products.find(p => p.id === id) : { name: "", price: 0, category: "", brand: "", stock: 0, rating: 4.5, desc: "", images: [] };
-  pendingImages = [...(editingProduct.images || [])];
+// Foto galeri disimpan sebagai dokumen TERPISAH di sub-koleksi
+// products/{id}/images/{autoId} — bukan ditumpuk jadi satu array besar
+// di dokumen produk. Dengan begitu jumlah foto tidak dibatasi oleh
+// limit ukuran ~1MB per dokumen Firestore, dan tidak perlu Firebase
+// Storage (jadi tidak perlu kartu kredit terpasang). Dokumen produk
+// utama hanya menyimpan `coverImage` (thumbnail kecil) untuk daftar produk.
+
+async function openProductModal(id) {
+  editingProduct = id ? products.find(p => p.id === id) : { name: "", price: 0, category: "", brand: "", stock: 0, rating: 4.5, desc: "", coverImage: "" };
+  let pendingImages = []; // { key: <subDocId> | 'new-xxx', data: <base64 jpeg> }
+  let toDelete = [];      // subDocId yang akan dihapus saat simpan
+
   const backdrop = document.createElement("div");
   backdrop.className = "modal-backdrop";
   backdrop.innerHTML = `
@@ -244,68 +299,112 @@ function openProductModal(id) {
         </div>
         <div class="form-row"><label>Deskripsi</label><textarea id="m-desc" rows="3">${esc(editingProduct.desc || "")}</textarea></div>
         <div class="form-row">
-          <label>Foto Produk (maks. 4, disimpan langsung di database)</label>
-          <div class="image-uploader" id="m-images"></div>
+          <label>Foto Produk (maks. ${MAX_IMAGES_PER_PRODUCT}, tiap foto otomatis dikompres)</label>
+          <div class="image-uploader" id="m-images"><span class="hint">Memuat foto...</span></div>
+          <span class="hint" id="m-upload-status"></span>
         </div>
       </div>
       <div class="modal-foot"><button class="btn-ghost" id="m-cancel">Batal</button><button class="btn-primary" id="m-save">${checkIcon()} Simpan Produk</button></div>
     </div>`;
   document.body.appendChild(backdrop);
-  renderImageChips();
 
   const close = () => backdrop.remove();
   backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
   backdrop.querySelector("#m-close").addEventListener("click", close);
   backdrop.querySelector("#m-cancel").addEventListener("click", close);
+
+  // muat foto yang sudah ada (kalau sedang edit produk)
+  if (id) {
+    try {
+      const snap = await getDocs(collection(db, "products", id, "images"));
+      pendingImages = snap.docs
+        .map(d => ({ key: d.id, data: d.data().data, order: d.data().order ?? 0 }))
+        .sort((a, b) => a.order - b.order);
+    } catch (e) { /* biarkan kosong kalau gagal memuat */ }
+  }
+  renderImageChips();
+
   backdrop.querySelector("#m-save").addEventListener("click", async () => {
     const name = backdrop.querySelector("#m-name").value.trim();
     if (!name) { showToast("Nama produk wajib diisi."); return; }
-    const payload = {
-      name,
-      price: Number(backdrop.querySelector("#m-price").value) || 0,
-      stock: Number(backdrop.querySelector("#m-stock").value) || 0,
-      category: backdrop.querySelector("#m-cat").value,
-      brand: backdrop.querySelector("#m-brand").value.trim(),
-      desc: backdrop.querySelector("#m-desc").value.trim(),
-      rating: editingProduct.rating || 4.5,
-      images: pendingImages,
-    };
+    const saveBtn = backdrop.querySelector("#m-save");
+    saveBtn.disabled = true; saveBtn.textContent = "Menyimpan...";
     try {
-      if (id) await updateDoc(doc(db, "products", id), payload);
-      else await addDoc(collection(db, "products"), payload);
+      const coverImage = pendingImages.length ? await resizeDataUrl(pendingImages[0].data, COVER_MAX_DIM, COVER_QUALITY) : "";
+      const payload = {
+        name,
+        price: Number(backdrop.querySelector("#m-price").value) || 0,
+        stock: Number(backdrop.querySelector("#m-stock").value) || 0,
+        category: backdrop.querySelector("#m-cat").value,
+        brand: backdrop.querySelector("#m-brand").value.trim(),
+        desc: backdrop.querySelector("#m-desc").value.trim(),
+        rating: editingProduct.rating || 4.5,
+        coverImage,
+      };
+      let productId = id;
+      if (productId) {
+        await updateDoc(doc(db, "products", productId), payload);
+      } else {
+        const ref = await addDoc(collection(db, "products"), payload);
+        productId = ref.id;
+      }
+      await Promise.all(toDelete.map(subId => deleteDoc(doc(db, "products", productId, "images", subId))));
+      await Promise.all(pendingImages.map((im, i) => {
+        if (im.key.startsWith("new-")) return addDoc(collection(db, "products", productId, "images"), { data: im.data, order: i });
+        return updateDoc(doc(db, "products", productId, "images", im.key), { order: i });
+      }));
       showToast("Produk tersimpan & tersinkron ke semua perangkat.");
       close();
     } catch (err) {
       showToast("Gagal menyimpan: " + err.message);
+      saveBtn.disabled = false; saveBtn.textContent = "Simpan Produk";
     }
   });
 
   function renderImageChips() {
     const holder = backdrop.querySelector("#m-images");
+    const canAddMore = pendingImages.length < MAX_IMAGES_PER_PRODUCT;
     holder.innerHTML = pendingImages.map((im, i) => `
-      <div class="image-chip"><img src="${im}"><button data-rm="${i}">${xIcon()}</button></div>`).join("") +
-      `<button class="image-add" id="m-upload" type="button">${uploadIcon()}<span>Unggah</span></button>
-       <input type="file" id="m-file" accept="image/*" multiple hidden>`;
+      <div class="image-chip"><img src="${im.data}"><button data-rm="${i}">${xIcon()}</button></div>`).join("") +
+      (canAddMore ? `<button class="image-add" id="m-upload" type="button">${uploadIcon()}<span>Unggah</span></button>
+       <input type="file" id="m-file" accept="image/*" multiple hidden>` : "");
     holder.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => {
-      pendingImages.splice(Number(b.dataset.rm), 1); renderImageChips();
+      const idx = Number(b.dataset.rm);
+      const removed = pendingImages.splice(idx, 1)[0];
+      if (!removed.key.startsWith("new-")) toDelete.push(removed.key);
+      renderImageChips();
     }));
-    holder.querySelector("#m-upload").addEventListener("click", () => holder.querySelector("#m-file").click());
-    holder.querySelector("#m-file").addEventListener("change", (e) => {
-      const files = Array.from(e.target.files).slice(0, 4 - pendingImages.length);
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = () => { pendingImages.push(reader.result); renderImageChips(); };
-        reader.readAsDataURL(file);
+    if (canAddMore) {
+      holder.querySelector("#m-upload").addEventListener("click", () => holder.querySelector("#m-file").click());
+      holder.querySelector("#m-file").addEventListener("change", async (e) => {
+        const status = backdrop.querySelector("#m-upload-status");
+        const files = Array.from(e.target.files).slice(0, MAX_IMAGES_PER_PRODUCT - pendingImages.length);
+        for (const file of files) {
+          status.textContent = `Memproses ${file.name}...`;
+          try {
+            const data = await resizeFileToDataUrl(file, IMG_MAX_DIM, IMG_QUALITY);
+            pendingImages.push({ key: "new-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), data });
+            renderImageChips();
+          } catch (err) {
+            showToast("Gagal memproses " + file.name + ": " + err.message);
+          }
+        }
+        status.textContent = "";
       });
-    });
+    }
   }
 }
 
 async function deleteProduct(id) {
-  if (!confirm("Hapus produk ini?")) return;
-  try { await deleteDoc(doc(db, "products", id)); showToast("Produk dihapus."); }
-  catch (err) { showToast("Gagal menghapus: " + err.message); }
+  if (!confirm("Hapus produk ini beserta semua fotonya?")) return;
+  try {
+    const snap = await getDocs(collection(db, "products", id, "images"));
+    await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+    await deleteDoc(doc(db, "products", id));
+    showToast("Produk dihapus.");
+  } catch (err) { showToast("Gagal menghapus: " + err.message); }
 }
+
 
 /* ------------------------------- CATEGORIES ------------------------------- */
 function renderCategories() {
