@@ -27,11 +27,11 @@
 // =====================================================================
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyDHOYgxv8Q8fQM-ZEuwXU3bE4pOnnuFd2I",
-  authDomain: "dwi-market.firebaseapp.com",
-  projectId: "dwi-market",
-  storageBucket: "dwi-market.firebasestorage.app",
-  messagingSenderId: "809090602290",
-  appId: "1:809090602290:web:a045cd8b08f4dfd63f732b",
-  measurementId: "G-1M2WDGJ9TC"
+  apiKey: "AIzaSyBv_QtKxCFTant0GIYpIaSBllf0A08otO4",
+  authDomain: "dwi-market-b2d7b.firebaseapp.com",
+  projectId: "dwi-market-b2d7b",
+  storageBucket: "dwi-market-b2d7b.firebasestorage.app",
+  messagingSenderId: "870289751640",
+  appId: "1:870289751640:web:b52078ee8883a6a3d7d42d",
+  measurementId: "G-WRBC1V6N7F"
 };
